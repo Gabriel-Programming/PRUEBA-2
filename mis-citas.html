@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Citas - Riccorte</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mis-citas.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="top-bar">
+            <span><a href="tel:+56912345678">📞 +56 9 1234 5678</a> | Ubicación: Calle Ficticia #782, Santiago, Chile</span>
+        </div>
+        <nav class="navbar">
+            <a href="index.html" class="nav-logo">Riccorte</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html#nosotros" class="nav-link">Nosotros</a></li>
+                <li class="nav-item"><a href="index.html#servicios" class="nav-link">Servicios</a></li>
+                <li class="nav-item"><a href="index.html#galeria" class="nav-link">Galería</a></li>
+                <li class="nav-item"><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+                <li class="nav-item"><a href="mis-citas.html" class="nav-link active">Mis Citas</a></li>
+                <li class="nav-item"><a href="#" id="logout-link" class="nav-link">Cerrar Sesión</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="index.html#agendar" class="btn btn-primary">Reserva tu Hora</a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="citas-section">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Mis Citas</h1>
+                    <p id="welcome-message">Bienvenido</p>
+                </div>
+
+                <div class="citas-container">
+                    <div id="no-citas" class="empty-state">
+                        <svg viewBox="0 0 24 24" width="80" height="80">
+                            <path fill="#d4af37" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                        </svg>
+                        <h3>No tienes citas agendadas</h3>
+                        <p>Agenda tu primera cita desde nuestra página principal</p>
+                        <a href="index.html#agendar" class="btn btn-primary">Agendar Cita</a>
+                    </div>
+
+                    <div id="citas-grid" class="citas-grid">
+                        <!-- Las citas se cargarán aquí dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto" class="footer">
+        <div class="container footer-container">
+            <div class="footer-column">
+                <a href="index.html" class="nav-logo">Riccorte</a>
+                <div class="footer-social">
+                    <a href="https://instagram.com" target="_blank"><img src="img/instagram.png" alt="Instagram"></a>
+                    <a href="https://whatsapp.com" target="_blank"><img src="img/whatsapp.png" alt="WhatsApp"></a>
+                    <p class="social-text">Nuestras Redes</p>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Ubicación</h4>
+                <p>Calle Ficticia #782, Santiago, Chile</p>
+            </div>
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <p>info@riccorte.com</p>
+                <p>+56 9 1234 5678</p>
+            </div>
+            <div class="footer-column">
+                <h4>Horarios</h4>
+                <p>Lunes a Viernes: 09:00 a 19:30 hrs</p>
+                <p>Sábados: 09:00 a 14:00 hrs</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Riccorte. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal para editar cita -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-edit-modal">&times;</span>
+            <h2>Editar Cita</h2>
+            <form id="edit-form">
+                <input type="hidden" id="edit-cita-id">
+                
+                <div class="form-group">
+                    <label for="edit-telefono">Teléfono</label>
+                    <input type="tel" id="edit-telefono" pattern="[0-9]+" title="Solo se permiten números positivos" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-gender">Tipo de Servicio</label>
+                    <select id="edit-gender" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="hombre">Hombre</option>
+                        <option value="mujer">Mujer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-servicio">Servicio Específico</label>
+                    <select id="edit-servicio" required>
+                        <option value="">Primero selecciona el tipo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-fecha">Fecha</label>
+                    <input type="date" id="edit-fecha" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-hora">Hora <small style="color: #999; font-weight: 300; margin-left: 8px;">Lunes a Viernes: 09:00-19:30 | Sábados: 09:00-14:00</small></label>
+                    <input type="time" id="edit-hora" required>
+                    <small id="edit-hora-error" class="error-message"></small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-edit">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="mis-citas.js"></script>
+</body>
+</html>

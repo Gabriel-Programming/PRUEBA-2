@@ -1,0 +1,119 @@
+/* Estilos para la página de registro */
+body {
+    background-color: #121212;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.register-box {
+    background-color: #1e1e1e;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.register-box h2 {
+    margin-bottom: 10px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.register-box p {
+    margin-bottom: 30px;
+    color: #aaa;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #ccc;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #222;
+    border: 1px solid #555;
+    border-radius: 5px;
+    box-sizing: border-box;
+    color: #fff;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color, #c5a47e);
+}
+
+.btn.full-width {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 0.875em;
+    display: none; /* Oculto por defecto */
+    margin-top: 5px;
+}
+
+.login-link {
+    margin-top: 25px;
+    font-size: 0.9em;
+}
+
+.login-link a {
+    color: var(--primary-color, #c5a47e);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Estilos de notificación (reutilizados de style.css) */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #2ecc71;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+}
+
+.notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.notification.error {
+    background-color: #e74c3c;
+}
